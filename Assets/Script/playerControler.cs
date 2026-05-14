@@ -5,8 +5,10 @@ public class playerControler : MonoBehaviour
     private Rigidbody2D rb;
 
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float jumpHigh = 15f;
-
+    [SerializeField] private float jumpHigh = 50f;
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private Transform groundCheck;
+        
     private bool isGrounded = true;
 
     private void Awake()
@@ -18,6 +20,11 @@ public class playerControler : MonoBehaviour
     {
         HandleJump();
         HandleMovement();
+        isGrounded = Physics2D.OverlapCircle(
+        groundCheck.position,
+        0.2f,
+        groundLayer
+    );
     }
 
     private void HandleMovement()
@@ -37,7 +44,7 @@ public class playerControler : MonoBehaviour
 
     private void HandleJump()
     {
-        if (Input.GetButtonDown("Jump"))
+        if (Input.GetButtonDown("Jump") && isGrounded)
         {
             rb.linearVelocity = new Vector2(
                 rb.linearVelocity.x,
